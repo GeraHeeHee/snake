@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://bjhx2xe0vcdme"]
+
+[ext_resource type="Texture2D" uid="uid://duika23g0yolk" path="res://Sprites/CABEZA SERPI.png" id="1_trsep"]
+[ext_resource type="Script" uid="uid://bxrc53rhouc6i" path="res://Escenas/serpi_head.gd" id="1_wvn66"]
+[ext_resource type="PackedScene" uid="uid://bcxif7c77iabh" path="res://Escenas/segmento.tscn" id="2_hopmy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wvn66"]
+radius = 22.203604
+
+[node name="Serpi" type="CharacterBody2D" groups=["cabeza"]]
+position = Vector2(591, 296)
+rotation = -1.5707964
+script = ExtResource("1_wvn66")
+segmento_escena = ExtResource("2_hopmy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 6)
+rotation = -1.5707964
+scale = Vector2(0.2734375, 0.2734375)
+texture = ExtResource("1_trsep")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+rotation = -1.5707964
+polygon = PackedVector2Array(15, 16, 23, -4, 23, -12, 21, -21, 9, -28, -8, -29, -21, -22, -24, -10, -20, 2, -13, 17, -5, 22, 7, 21)
+
+[node name="Area2D" type="Area2D" parent="." groups=["cabeza"]]
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+rotation = -1.5707964
+shape = SubResource("CircleShape2D_wvn66")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://n5tywrcqy1ws"]
+
+[ext_resource type="Script" uid="uid://b7orpmybpr25r" path="res://Escenas/game_over.gd" id="1_5c1tm"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5c1tm")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 651.0
+color = Color(0.44705883, 0.45882353, 0.83137256, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 313.0
+offset_top = 231.0
+offset_right = 896.0
+offset_bottom = 348.0
+theme_override_font_sizes/font_size = 80
+text = "FIN DEL JUEGO"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 410.0
+offset_right = 984.0
+offset_bottom = 485.0
+theme_override_font_sizes/font_size = 50
+text = "TOCA ESPACIO PARA REINICIAR"
+script = ExtResource("1_5c1tm")

@@ -1,0 +1,65 @@
+[gd_scene load_steps=9 format=3 uid="uid://bt3xyryw3px21"]
+
+[ext_resource type="Texture2D" uid="uid://cmoain4n04xe3" path="res://Sprites/Background.jpg" id="1_6lbni"]
+[ext_resource type="PackedScene" uid="uid://bjhx2xe0vcdme" path="res://Escenas/serpi_head.tscn" id="2_vt1rs"]
+[ext_resource type="PackedScene" uid="uid://t66x0xwvad7v" path="res://Escenas/food.tscn" id="3_0kh0y"]
+[ext_resource type="AudioStream" uid="uid://cep8i6sgjv8kv" path="res://tetris.mp3" id="4_7xwpo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0kh0y"]
+size = Vector2(1194, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7xwpo"]
+size = Vector2(31, 682)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ia52"]
+size = Vector2(1178, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crgrh"]
+size = Vector2(35, 673)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(579, 328)
+scale = Vector2(2.0473857, 1.7471131)
+texture = ExtResource("1_6lbni")
+
+[node name="Node" type="Node" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node"]
+position = Vector2(-2, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/StaticBody2D"]
+position = Vector2(576, -16)
+shape = SubResource("RectangleShape2D_0kh0y")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Node"]
+position = Vector2(1148, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/StaticBody2D2"]
+position = Vector2(19, 332)
+shape = SubResource("RectangleShape2D_7xwpo")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Node"]
+position = Vector2(1148, 646)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/StaticBody2D3"]
+position = Vector2(-575, 20)
+shape = SubResource("RectangleShape2D_2ia52")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Node"]
+position = Vector2(-2, 650)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/StaticBody2D4"]
+position = Vector2(-16, -324)
+shape = SubResource("RectangleShape2D_crgrh")
+
+[node name="Serpi" parent="." instance=ExtResource("2_vt1rs")]
+
+[node name="Food" parent="." instance=ExtResource("3_0kh0y")]
+position = Vector2(591, 518)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_7xwpo")
+volume_db = 15.146
+autoplay = true

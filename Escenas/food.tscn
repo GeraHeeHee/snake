@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://t66x0xwvad7v"]
+
+[ext_resource type="Script" uid="uid://d4k1kja86t4ia" path="res://Escenas/food.gd" id="1_as6nh"]
+[ext_resource type="Texture2D" uid="uid://b4iw1ko4xx8v8" path="res://Sprites/COMIDA.png" id="1_npa31"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_as6nh"]
+size = Vector2(30, 30)
+
+[node name="Food" type="Area2D" groups=["fruta"]]
+position = Vector2(531, 312)
+collision_mask = 0
+script = ExtResource("1_as6nh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.054937202, 0.054937202)
+texture = ExtResource("1_npa31")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["fruta"]]
+shape = SubResource("RectangleShape2D_as6nh")

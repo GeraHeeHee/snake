@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://bp37pyxrvq06a"]
+
+[ext_resource type="Script" uid="uid://bigorcgtu6tow" path="res://Escenas/inicio.gd" id="1_gsuke"]
+[ext_resource type="PackedScene" uid="uid://bt3xyryw3px21" path="res://Escenas/main.tscn" id="2_1sq1t"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gsuke")
+main_game_scene = ExtResource("2_1sq1t")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 646.0
+color = Color(0.10980392, 0.12941177, 0.19215687, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 265.0
+offset_top = 257.0
+offset_right = 936.0
+offset_bottom = 480.0
+theme_override_font_sizes/font_size = 80
+text = "Presiona espacio 
+"
